@@ -211,6 +211,7 @@ button { cursor: pointer; }
 .c-personagem { background: color-mix(in srgb, var(--t-personagem) 24%, var(--painel-2)); color: #c7f3ee; }
 .c-video { background: color-mix(in srgb, #6cb8ff 22%, var(--painel-2)); color: #cfe6ff; }
 .c-motion { background: color-mix(in srgb, #ffb547 24%, var(--painel-2)); color: #ffe2b3; }
+.c-voz { background: color-mix(in srgb, #e9e3d3 16%, var(--painel-2)); color: #f3eee2; }
 .c-som { background: var(--destaque-escuro); color: var(--destaque); }
 .agulha { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--destaque); pointer-events: none; z-index: 5; }
 .agulha::before { content: ""; position: absolute; top: 0; left: -5px; border: 5px solid transparent; border-top: 7px solid var(--destaque); }

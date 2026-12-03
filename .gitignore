@@ -15,3 +15,6 @@ public/sfx/click-soft.mp3
 public/sfx/piano-reverso.wav
 public/sfx/toque.wav
 public/sfx/whoosh-cinematic.mp3
+# transcrições, narrações e pedidos são de cada vídeo
+pedidos/
+public/voz/

@@ -3,7 +3,7 @@ export type Texto = { id: string; inicio: number; dur: number; texto: string; de
 export type Personagem = { id: string; inicio: number; dur: number; arquivo: string };
 export type Som = { id: string; inicio: number; arquivo: string; volume: number; dur?: number };
 export type Clipe = { id: string; inicio: number; dur: number; arquivo: string; de: number; volume?: number };
-export type Motion = { id: string; inicio: number; dur: number; tipo: "zoom" | "titulo" | "flash"; texto?: string; forca?: number };
+export type Motion = { id: string; inicio: number; dur: number; tipo: "zoom" | "titulo" | "flash" | "chicote" | "preto" | "luz" | "etiqueta"; texto?: string; forca?: number };
 export type Projeto = {
   nome: string;
   fps: number;
@@ -13,6 +13,7 @@ export type Projeto = {
   cores: Record<string, string>;
   videos?: Clipe[];
   motion?: Motion[];
+  voz?: Som[];
   cenas: Cena[];
   textos: Texto[];
   personagens: Personagem[];

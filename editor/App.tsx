@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Video } from "../src/Video";
 import type { Projeto } from "../src/tipos";
 
-type Trilha = "videos" | "motion" | "cenas" | "textos" | "personagens" | "sons";
+type Trilha = "videos" | "voz" | "motion" | "cenas" | "textos" | "personagens" | "sons";
 type Sel = { trilha: Trilha; id: string } | null;
 type InfoSom = { dur: number; picos: number[] };
 type Pedido = { id: string; texto: string; frame: number; criado: string; status: string; resposta?: string };
@@ -11,6 +11,7 @@ type Render = { status: "parado" | "rodando" | "pronto" | "erro"; progresso: num
 
 const TRILHAS: { chave: Trilha; nome: string; cor: string }[] = [
   { chave: "videos", nome: "VÍDEO", cor: "#6cb8ff" },
+  { chave: "voz", nome: "VOZ", cor: "#e9e3d3" },
   { chave: "motion", nome: "MOTION", cor: "#ffb547" },
   { chave: "cenas", nome: "CENA", cor: "var(--t-cena)" },
   { chave: "textos", nome: "TEXTO", cor: "var(--t-texto)" },
@@ -35,7 +36,7 @@ const lerSom = (arquivo: string) => {
   if (!cacheSom.has(arquivo)) {
     cacheSom.set(
       arquivo,
-      fetch(`/sfx/${arquivo}`)
+      fetch(arquivo.includes("/") ? `/${arquivo}` : `/sfx/${arquivo}`)
         .then((r) => r.arrayBuffer())
         .then((b) => new AudioContext().decodeAudioData(b))
         .then((buf) => {
@@ -97,8 +98,9 @@ type Op =
   | { op: "move"; trilha: Trilha; id: string; inicio: number }
   | { op: "seek"; frame: number }
   | { op: "play" }
+  | { op: "zoomtl"; valor: number }
   | { op: "nada" };
-type Passo = { agente: string; fala?: string; css?: string; id?: string; trilha?: Trilha; frame?: number; espera?: number } & Op;
+type Passo = { agente: string; fala?: string; css?: string; id?: string; trilha?: Trilha; frame?: number; espera?: number; aguardar?: string[] } & Op;
 
 const COR_AGENTE: Record<string, string> = {
   Montador: "#6cb8ff",
@@ -251,7 +253,7 @@ export const App: React.FC = () => {
 
   // duração de cada som, pra desenhar o tamanho certo na timeline
   useEffect(() => {
-    const nomes = new Set([...sons.map((s) => s.arquivo), ...(projeto?.sons.map((s) => s.arquivo) ?? [])]);
+    const nomes = new Set([...sons.map((s) => s.arquivo), ...(projeto?.sons.map((s) => s.arquivo) ?? []), ...(projeto?.voz?.map((s) => s.arquivo) ?? [])]);
     nomes.forEach((n) => {
       if (durSons.has(n)) return;
       lerSom(n)
@@ -365,10 +367,10 @@ export const App: React.FC = () => {
     setSel({ trilha: "videos", id });
     mostrarAviso(`Vídeo ${arquivo} entrou na timeline`);
   };
-  const adicionarMotion = (tipo: "zoom" | "titulo" | "flash", texto?: string) => {
+  const adicionarMotion = (tipo: "zoom" | "titulo" | "flash" | "chicote" | "preto" | "luz" | "etiqueta", texto?: string) => {
     const id = novoId("m");
-    const dur = tipo === "zoom" ? 45 : tipo === "titulo" ? 40 : 8;
-    mudar((p) => ({ ...p, motion: [...(p.motion ?? []), { id, inicio: frame, dur, tipo, ...(tipo === "titulo" ? { texto: texto ?? "título *aqui*" } : {}), ...(tipo === "zoom" ? { forca: 0.18 } : {}) }] }));
+    const dur = tipo === "zoom" ? 45 : tipo === "titulo" ? 40 : tipo === "etiqueta" ? 70 : tipo === "preto" ? 16 : tipo === "luz" ? 24 : tipo === "chicote" ? 12 : 8;
+    mudar((p) => ({ ...p, motion: [...(p.motion ?? []), { id, inicio: frame, dur, tipo, ...(tipo === "titulo" ? { texto: texto ?? "título *aqui*" } : tipo === "etiqueta" ? { texto: texto ?? "01 · etiqueta" } : {}), ...(tipo === "zoom" ? { forca: 0.18 } : {}) }] }));
     setSel({ trilha: "motion", id });
   };
   // divide o bloco selecionado na agulha (tecla S)
@@ -499,6 +501,11 @@ export const App: React.FC = () => {
       case "seek":
         player.current?.seekTo(ps.frame);
         break;
+      case "zoomtl":
+        setZoom(ps.valor);
+        zoomRef.current = ps.valor;
+        if (areaTl.current) areaTl.current.scrollLeft = 0;
+        break;
       case "play":
         player.current?.seekTo(0);
         player.current?.play();
@@ -511,12 +518,21 @@ export const App: React.FC = () => {
     passos.forEach((ps) => porAgente.set(ps.agente, [...(porAgente.get(ps.agente) ?? []), ps]));
     setShowRodando(porAgente.size);
     const inicio: Record<string, Cursor> = {};
-    [...porAgente.keys()].forEach((n, i) => (inicio[n] = { x: 300 + i * 220, y: 260, fala: "entrando…", cor: corAgente(n), clique: 0 }));
+    // quem tá esperando fica estacionado no painel da direita, sem tampar o vídeo
+    [...porAgente.keys()].forEach((n, i) => (inicio[n] = { x: window.innerWidth - 300, y: 90 + i * 46, fala: "entrando…", cor: corAgente(n), clique: 0 }));
     setCursores(inicio);
     const mexer = (n: string, c: Partial<Cursor>) => setCursores((cs) => ({ ...cs, [n]: { ...cs[n], ...c } }));
+    const terminou: Record<string, () => void> = {};
+    const fim: Record<string, Promise<void>> = {};
+    [...porAgente.keys()].forEach((n) => (fim[n] = new Promise<void>((ok) => (terminou[n] = ok))));
     await Promise.all(
       [...porAgente.entries()].map(async ([nome, lista]) => {
         for (const ps of lista) {
+          if (ps.aguardar?.length) {
+            const i = [...porAgente.keys()].indexOf(nome);
+            mexer(nome, { x: window.innerWidth - 300, y: 90 + i * 46, fala: `esperando ${ps.aguardar.join(", ")}…` });
+            await Promise.all(ps.aguardar.map((a) => fim[a]).filter(Boolean));
+          }
           await dormir(80);
           const alvo = alvoDe(ps);
           mexer(nome, { ...(alvo ?? {}), fala: ps.fala ?? "" });
@@ -531,6 +547,7 @@ export const App: React.FC = () => {
           await dormir(ps.espera ?? 450);
         }
         mexer(nome, { fala: "pronto ✓" });
+        terminou[nome]();
       }),
     );
     setShowRodando(0);
@@ -628,7 +645,7 @@ export const App: React.FC = () => {
     });
   const linhasSom = Math.max(1, fimDasLinhas.length);
   const alturaTrilha = (t: Trilha) => (t === "sons" ? 12 + linhasSom * 34 : 46);
-  const trilhasVisiveis = TRILHAS.filter((t) => t.chave === "videos" || t.chave === "motion" ? projeto.videos !== undefined : t.chave === "textos" || t.chave === "sons" || ((projeto[t.chave] ?? []) as unknown[]).length > 0 || projeto.videos === undefined);
+  const trilhasVisiveis = TRILHAS.filter((t) => t.chave === "voz" ? (projeto.voz ?? []).length > 0 || projeto.videos !== undefined : t.chave === "videos" || t.chave === "motion" ? projeto.videos !== undefined : t.chave === "textos" || t.chave === "sons" || ((projeto[t.chave] ?? []) as unknown[]).length > 0 || projeto.videos === undefined);
   const pedidosAbertos = pedidos.filter((p) => p.status !== "feito").length;
 
   const mudarSel = (campo: string, valor: string | number) =>
@@ -644,7 +661,7 @@ export const App: React.FC = () => {
   };
 
   const rotuloClipe = (trilha: Trilha, x: Record<string, any>) =>
-    trilha === "videos" ? `${x.arquivo} · ${(x.de / fps).toFixed(1)}s` : trilha === "motion" ? (x.tipo === "titulo" ? `título · ${String(x.texto).replace(/\*/g, "")}` : x.tipo) : trilha === "cenas" ? x.titulo : trilha === "textos" ? x.texto : trilha === "personagens" ? x.arquivo.replace(/\.\w+$/, "") : x.arquivo;
+    trilha === "voz" ? `“${x.texto ?? x.arquivo}”` : trilha === "videos" ? `${x.arquivo} · ${(x.de / fps).toFixed(1)}s` : trilha === "motion" ? (x.tipo === "titulo" ? `título · ${String(x.texto).replace(/\*/g, "")}` : x.tipo === "etiqueta" ? `etiqueta · ${x.texto}` : x.tipo === "zoom" ? "zoom in" : x.tipo === "chicote" ? "↔ chicote" : x.tipo === "preto" ? "fade preto" : x.tipo === "luz" ? "luz" : "flash") : trilha === "cenas" ? x.titulo : trilha === "textos" ? x.texto : trilha === "personagens" ? x.arquivo.replace(/\.\w+$/, "") : x.arquivo;
 
   return (
     <div className="app">
@@ -703,7 +720,12 @@ export const App: React.FC = () => {
           itens={[
             { rotulo: "Zoom in na agulha", acao: () => adicionarMotion("zoom") },
             { rotulo: "Título animado na agulha", acao: () => adicionarMotion("titulo") },
-            { rotulo: "Flash de corte na agulha", acao: () => adicionarMotion("flash") },
+            { rotulo: "Etiqueta animada na agulha", acao: () => adicionarMotion("etiqueta") },
+            "linha",
+            { rotulo: "Transição chicote", acao: () => adicionarMotion("chicote") },
+            { rotulo: "Transição flash", acao: () => adicionarMotion("flash") },
+            { rotulo: "Transição fade preto", acao: () => adicionarMotion("preto") },
+            { rotulo: "Transição vazamento de luz", acao: () => adicionarMotion("luz") },
           ]}
         />
         <Menu
@@ -824,6 +846,7 @@ export const App: React.FC = () => {
                 initialFrame={Math.min(45, projeto.duracao - 1)}
                 style={{ width: "100%", height: "100%" }}
                 clickToPlay
+                numberOfSharedAudioTags={48}
                 acknowledgeRemotionLicense
               />
             </div>
@@ -911,7 +934,7 @@ export const App: React.FC = () => {
           <span className="espaco" />
           <span className="zoom">
             zoom
-            <input type="range" min={1} max={12} step={0.5} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} />
+            <input type="range" min={0.3} max={12} step={0.1} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} />
           </span>
         </div>
         <div className="trilhas">
@@ -945,12 +968,12 @@ export const App: React.FC = () => {
               {trilhasVisiveis.map((t) => (
                 <div className="faixa" data-trilha={t.chave} key={t.chave} style={{ height: alturaTrilha(t.chave) }} onPointerDown={() => setSel(null)}>
                   {((projeto[t.chave] ?? []) as Record<string, any>[]).map((x) => {
-                    const dur = t.chave === "sons" ? Math.round((durSons.get(x.arquivo) ?? 1) * fps) : x.dur;
+                    const dur = t.chave === "sons" || t.chave === "voz" ? Math.round((durSons.get(x.arquivo) ?? 1) * fps) : x.dur;
                     return (
                       <div
                         key={x.id}
                         data-id={x.id}
-                        className={`clipe c-${t.chave === "videos" ? "video" : t.chave === "motion" ? "motion" : t.chave === "cenas" ? "cena" : t.chave === "textos" ? "texto" : t.chave === "personagens" ? "personagem" : "som"} ${sel?.id === x.id ? "sel" : ""}`}
+                        className={`clipe c-${t.chave === "voz" ? "voz" : t.chave === "videos" ? "video" : t.chave === "motion" ? "motion" : t.chave === "cenas" ? "cena" : t.chave === "textos" ? "texto" : t.chave === "personagens" ? "personagem" : "som"} ${sel?.id === x.id ? "sel" : ""}`}
                         style={{
                           left: x.inicio * zoom,
                           width: Math.max(14, dur * zoom),
@@ -960,10 +983,10 @@ export const App: React.FC = () => {
                         onDoubleClick={() => irPara(x.inicio)}
                         title={rotuloClipe(t.chave, x)}
                       >
-                        {t.chave === "sons" && <OndaClipe arquivo={x.arquivo} />}
+                        {(t.chave === "sons" || t.chave === "voz") && <OndaClipe arquivo={x.arquivo} />}
                         {t.chave === "personagens" && <img src={`/personagens/${x.arquivo}`} alt="" />}
                         <b>{rotuloClipe(t.chave, x)}</b>
-                        {t.chave !== "sons" && <span className="alca" onPointerDown={(e) => arrastar(e, t.chave, x.id, "esticar")} />}
+                        {t.chave !== "sons" && t.chave !== "voz" && <span className="alca" onPointerDown={(e) => arrastar(e, t.chave, x.id, "esticar")} />}
                       </div>
                     );
                   })}
@@ -1063,6 +1086,12 @@ const Propriedades: React.FC<{
               <input value={item.destaque} onChange={(e) => mudar("destaque", e.target.value)} />
             </label>
           </>
+        )}
+        {trilha === "motion" && item.tipo === "etiqueta" && (
+          <label className="campo">
+            <span>etiqueta (número · texto)</span>
+            <input value={item.texto} onChange={(e) => mudar("texto", e.target.value)} />
+          </label>
         )}
         {trilha === "motion" && item.tipo === "titulo" && (
           <label className="campo">

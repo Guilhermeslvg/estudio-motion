@@ -27,6 +27,13 @@ Abre http://localhost:5190. Na primeira vez o editor começa com um vídeo de ex
 | `src/projeto.json` | o seu vídeo; o editor salva aqui sozinho |
 | `saida/` | os MP4 renderizados |
 
+## O que dá pra fazer
+
+- Trilhas: **vídeo**, **voz** (narração), **motion**, **texto**, **personagem** e **som**.
+- Motion: zoom, título animado, etiqueta, e transições chicote, flash, fade preto e vazamento de luz.
+- Agentes ao vivo: Montador, Legendas, Transições, Motion, Som, Narrador e Diretor editam juntos, cada um com sua setinha (roteiro em `pedidos/show.json`).
+- `tools/preparar.py <vídeo>` converte o vídeo, transcreve a fala (faster-whisper) e acha as pausas.
+
 ## Atalhos
 
 Espaço toca/pausa · `S` corta na agulha · `⌫` apaga · `⌘Z` desfaz · setas andam quadro a quadro.

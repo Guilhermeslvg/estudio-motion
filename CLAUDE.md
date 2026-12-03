@@ -26,5 +26,8 @@ Quando o Guilherme mandar um vídeo + o que quer ("edita esse", "põe legenda e 
    - Legendas: textos de 2 a 6 palavras nos tempos da transcrição (já descontando os cortes), com `destaque` na palavra-chave.
    - Motion: zoom (forca 0.08 a 0.26) nas palavras fortes, flash nos cortes, título com *palavra* no fim.
    - Som: clique.wav nos zooms, swoosh.wav nos cortes, subida.wav antes do ponto alto, sino.wav no final (volume 0.4 a 0.6).
-   - Diretor: espera todo mundo e dá play.
+   - Transições: chicote, flash, preto ou luz em cada corte (tipo no motion, centrado no corte).
+   - Narrador (se pedirem voz): gerar as falas com `say -v Luciana -r 185` (grátis) em public/voz/, normalizar com ffmpeg (loudnorm) e pôr na trilha `voz` (arquivo `voz/<nome>.wav`, campo `texto`). Abaixar o volume do vídeo pra ~0.3. Voz realista (ElevenLabs/Higgsfield) é paga: explicar o custo antes.
+   - Legendas acompanham a narração quando tiver voz.
+   - Use `aguardar: ["Montador"]` no primeiro passo dos agentes que dependem do corte; o Diretor aguarda todos e dá play.
 4. Acompanhar com print e depois perguntar se renderiza.
