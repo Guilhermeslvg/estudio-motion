@@ -15,3 +15,16 @@ Quando o Guilherme falar "faz os pedidos do estúdio" (ou parecido):
 1. Ler `pedidos/pedidos.json` e pegar os que estão com `status: "novo"`.
 2. Pôr `status: "fazendo"`, fazer a mudança em `src/projeto.json` (ou em `src/Video.tsx` se precisar de efeito novo). O campo `frame` diz em que ponto do vídeo ele estava.
 3. Pôr `status: "feito"` e uma `resposta` curta dizendo o que mudou. O editor mostra na hora.
+
+## Editar um vídeo com os agentes na tela (o jeito principal)
+
+Quando o Guilherme mandar um vídeo + o que quer ("edita esse", "põe legenda e motion"):
+1. Conferir que o editor tá aberto (`npm run editor`, porta 5190) e abrir http://localhost:5190 no Chrome dele.
+2. `~/.local/tools/whisper/bin/python tools/preparar.py <video>` (o Python do Whisper do Mac dele): converte, transcreve, acha silêncios e zera o projeto no formato certo. Recarregar a aba.
+3. Escrever `pedidos/show.json` com um `id` novo e os `passos` de cada agente (Montador, Legendas, Motion, Som, Diretor). O editor roda sozinho e mostra as setinhas. Operações: add, set, remove, split, move, seek, play, nada (ver `Op` em editor/App.tsx). Ids de clipes são escolhidos no show.
+   - Montador: add do vídeo (css `[data-video="<arquivo>"] button`), split/remove/move pra cortar silêncio e erro.
+   - Legendas: textos de 2 a 6 palavras nos tempos da transcrição (já descontando os cortes), com `destaque` na palavra-chave.
+   - Motion: zoom (forca 0.08 a 0.26) nas palavras fortes, flash nos cortes, título com *palavra* no fim.
+   - Som: clique.wav nos zooms, swoosh.wav nos cortes, subida.wav antes do ponto alto, sino.wav no final (volume 0.4 a 0.6).
+   - Diretor: espera todo mundo e dá play.
+4. Acompanhar com print e depois perguntar se renderiza.
