@@ -1,0 +1,327 @@
+{
+ "nome": "conversa-hub · ideia B",
+ "fps": 30,
+ "largura": 1920,
+ "altura": 1080,
+ "duracao": 630,
+ "cores": {
+  "fundo": "#08150f",
+  "texto": "#ffffff",
+  "destaque": "#22c98a"
+ },
+ "videos": [],
+ "motion": [
+  {
+   "id": "m0",
+   "inicio": 84,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m1",
+   "inicio": 192,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m2",
+   "inicio": 312,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m3",
+   "inicio": 420,
+   "dur": 12,
+   "tipo": "flash"
+  },
+  {
+   "id": "m4",
+   "inicio": 528,
+   "dur": 12,
+   "tipo": "flash"
+  },
+  {
+   "id": "mz",
+   "inicio": 392,
+   "dur": 34,
+   "tipo": "zoom",
+   "forca": 0.08
+  }
+ ],
+ "voz": [
+  {
+   "id": "vz1",
+   "inicio": 6,
+   "arquivo": "voz/conversa-b-01.wav",
+   "volume": 1,
+   "texto": "Teu WhatsApp não para de apitar?",
+   "dur": 67
+  },
+  {
+   "id": "vz2",
+   "inicio": 96,
+   "arquivo": "voz/conversa-b-02.wav",
+   "volume": 1,
+   "texto": "Cliente pedindo horário... e ficando sem resposta.",
+   "dur": 94
+  },
+  {
+   "id": "vz3",
+   "inicio": 204,
+   "arquivo": "voz/conversa-b-03.wav",
+   "volume": 1,
+   "texto": "Com o Conversa Hub, todo atendimento cai num lugar só.",
+   "dur": 108
+  },
+  {
+   "id": "vz4",
+   "inicio": 324,
+   "arquivo": "voz/conversa-b-04.wav",
+   "volume": 1,
+   "texto": "O chatbot responde na hora e já marca o horário.",
+   "dur": 95
+  },
+  {
+   "id": "vz5",
+   "inicio": 432,
+   "arquivo": "voz/conversa-b-05.wav",
+   "volume": 1,
+   "texto": "Agenda cheia, e você na frente da concorrência.",
+   "dur": 100
+  },
+  {
+   "id": "vz6",
+   "inicio": 540,
+   "arquivo": "voz/conversa-b-06.wav",
+   "volume": 1,
+   "texto": "Conversa Hub. Ninguém fica esperando.",
+   "dur": 82
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c-zap",
+   "inicio": 0,
+   "dur": 90,
+   "titulo": "celular apitando",
+   "fundo": "fundo",
+   "tipo": "zap"
+  },
+  {
+   "id": "c-lista",
+   "inicio": 90,
+   "dur": 108,
+   "titulo": "lista sem resposta",
+   "fundo": "fundo",
+   "tipo": "lista"
+  },
+  {
+   "id": "c-paineis",
+   "inicio": 198,
+   "dur": 120,
+   "titulo": "tudo num lugar só",
+   "fundo": "fundo",
+   "tipo": "paineis"
+  },
+  {
+   "id": "c-robo",
+   "inicio": 318,
+   "dur": 108,
+   "titulo": "chatbot marca",
+   "fundo": "fundo",
+   "tipo": "robo"
+  },
+  {
+   "id": "c-podio",
+   "inicio": 426,
+   "dur": 108,
+   "titulo": "pódio #1",
+   "fundo": "fundo",
+   "tipo": "podio"
+  },
+  {
+   "id": "c-marca",
+   "inicio": 534,
+   "dur": 96,
+   "titulo": "conversa.",
+   "fundo": "fundo",
+   "tipo": "marca"
+  }
+ ],
+ "textos": [
+  {
+   "id": "t00",
+   "inicio": 6,
+   "dur": 22,
+   "texto": "Teu WhatsApp",
+   "destaque": "whatsapp"
+  },
+  {
+   "id": "t01",
+   "inicio": 28,
+   "dur": 57,
+   "texto": "não para de apitar?",
+   "destaque": "apitar"
+  },
+  {
+   "id": "t10",
+   "inicio": 96,
+   "dur": 40,
+   "texto": "Cliente pedindo horário…",
+   "destaque": "horário"
+  },
+  {
+   "id": "t11",
+   "inicio": 136,
+   "dur": 60,
+   "texto": "e ficando sem resposta.",
+   "destaque": "resposta"
+  },
+  {
+   "id": "t20",
+   "inicio": 204,
+   "dur": 43,
+   "texto": "Com o Conversa Hub,",
+   "destaque": "conversa"
+  },
+  {
+   "id": "t21",
+   "inicio": 247,
+   "dur": 22,
+   "texto": "todo atendimento",
+   "destaque": "atendimento"
+  },
+  {
+   "id": "t22",
+   "inicio": 269,
+   "dur": 47,
+   "texto": "cai num lugar só.",
+   "destaque": "só"
+  },
+  {
+   "id": "t30",
+   "inicio": 324,
+   "dur": 48,
+   "texto": "O chatbot responde na hora",
+   "destaque": "chatbot"
+  },
+  {
+   "id": "t31",
+   "inicio": 372,
+   "dur": 52,
+   "texto": "e já marca o horário.",
+   "destaque": "marca"
+  },
+  {
+   "id": "t40",
+   "inicio": 432,
+   "dur": 25,
+   "texto": "Agenda cheia,",
+   "destaque": "cheia"
+  },
+  {
+   "id": "t41",
+   "inicio": 457,
+   "dur": 50,
+   "texto": "e você na frente",
+   "destaque": "frente"
+  },
+  {
+   "id": "t42",
+   "inicio": 507,
+   "dur": 25,
+   "texto": "da concorrência.",
+   "destaque": "concorrência"
+  },
+  {
+   "id": "t50",
+   "inicio": 540,
+   "dur": 33,
+   "texto": "Conversa Hub.",
+   "destaque": "conversa"
+  },
+  {
+   "id": "t51",
+   "inicio": 573,
+   "dur": 55,
+   "texto": "Ninguém fica esperando.",
+   "destaque": "esperando"
+  }
+ ],
+ "personagens": [],
+ "sons": [
+  {
+   "id": "s0",
+   "inicio": 10,
+   "arquivo": "clique.wav",
+   "volume": 0.4
+  },
+  {
+   "id": "s1",
+   "inicio": 18,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s2",
+   "inicio": 26,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s3",
+   "inicio": 33,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s4",
+   "inicio": 85,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s5",
+   "inicio": 193,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s6",
+   "inicio": 313,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s7",
+   "inicio": 392,
+   "arquivo": "clique.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s8",
+   "inicio": 400,
+   "arquivo": "subida.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s9",
+   "inicio": 421,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s10",
+   "inicio": 529,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s11",
+   "inicio": 548,
+   "arquivo": "sino.wav",
+   "volume": 0.55
+  }
+ ]
+}

@@ -13,10 +13,13 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/BricolageGrotesque";
 import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
+import { loadFont as loadLegenda } from "@remotion/google-fonts/Manrope";
+import { CenaMotion } from "./cenas";
 import type { Cena, Clipe, Motion, Personagem, Projeto, Texto } from "./tipos";
 
 const { fontFamily: DISPLAY } = loadFont("normal", { weights: ["700", "800"], subsets: ["latin", "latin-ext"] });
 const { fontFamily: SERIF } = loadSerif("italic", { subsets: ["latin", "latin-ext"] });
+const { fontFamily: LEGENDA } = loadLegenda("normal", { weights: ["700", "800"], subsets: ["latin", "latin-ext"] });
 
 const corDe = (p: Projeto, nome: string) => p.cores[nome] ?? nome;
 
@@ -70,7 +73,7 @@ const TextoView: React.FC<{ item: Texto; p: Projeto }> = ({ item, p }) => {
   const palavras = item.texto.split(" ");
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", padding: `0 80px ${Math.round(p.altura * (p.altura > p.largura ? 0.16 : 0.08))}px` }}>
-      <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 70, lineHeight: 1.1, color: p.cores.texto, textAlign: "center", textShadow: "0 4px 24px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.6)" }}>
+      <div style={{ fontFamily: LEGENDA, fontWeight: 800, fontSize: 66, letterSpacing: -1.5, lineHeight: 1.1, color: p.cores.texto, textAlign: "center", textShadow: "0 4px 24px rgba(0,0,0,.7), 0 2px 4px rgba(0,0,0,.7)" }}>
         {palavras.map((w, i) => {
           const aparece = interpolate(frame, [i * 4, i * 4 + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           const ehDestaque = item.destaque && w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") === item.destaque.toLowerCase();
@@ -82,7 +85,7 @@ const TextoView: React.FC<{ item: Texto; p: Projeto }> = ({ item, p }) => {
                 display: "inline-block",
                 marginRight: 18,
                 transform: `translateY(${(1 - aparece) * 20}px)`,
-                ...(ehDestaque ? { fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: 92, color: p.cores.destaque } : {}),
+                ...(ehDestaque ? { color: p.cores.destaque, textShadow: `0 0 28px ${p.cores.destaque}99, 0 4px 20px rgba(0,0,0,.7)` } : {}),
               }}
             >
               {w}
@@ -217,12 +220,12 @@ export const Video: React.FC<Projeto> = (p) => {
             <VideoView clipe={c} />
           </Sequence>
         ))}
+        {p.cenas.map((c) => (
+          <Sequence key={c.id} from={c.inicio} durationInFrames={c.dur} name={`cena · ${c.titulo}`}>
+            {c.tipo ? <CenaMotion cena={c} /> : <CenaView cena={c} p={p} />}
+          </Sequence>
+        ))}
       </AbsoluteFill>
-      {p.cenas.map((c) => (
-        <Sequence key={c.id} from={c.inicio} durationInFrames={c.dur} name={`cena · ${c.titulo}`}>
-          <CenaView cena={c} p={p} />
-        </Sequence>
-      ))}
       {p.personagens.map((it) => (
         <Sequence key={it.id} from={it.inicio} durationInFrames={it.dur} name={`personagem · ${it.arquivo}`}>
           <PersonagemView item={it} />

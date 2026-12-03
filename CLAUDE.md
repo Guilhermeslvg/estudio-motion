@@ -31,3 +31,10 @@ Quando o Guilherme mandar um vídeo + o que quer ("edita esse", "põe legenda e 
    - Legendas acompanham a narração quando tiver voz.
    - Use `aguardar: ["Montador"]` no primeiro passo dos agentes que dependem do corte; o Diretor aguarda todos e dá play.
 4. Acompanhar com print e depois perguntar se renderiza.
+
+## Cérebro de modelos (`modelos/CEREBRO.md`)
+- Antes de criar vídeo, ler `modelos/CEREBRO.md`: pode já ter um modelo pronto (bonequinhos de feltro, cards neon, historinha em motion).
+- Todo vídeo novo num estilo novo vira modelo: pasta em `modelos/<nome>/` com MODELO.md (referência, cenas, prompts, tempos, custo), projeto.json e show/script; e uma linha na tabela do CEREBRO.md.
+- `pedidos/backups/` só guarda os 30 últimos automáticos (`projeto-<número>.json`). Projeto que importa vai pra `modelos/`.
+- Antes de zerar o projeto pra um vídeo novo, guardar o atual em `modelos/_backups/` com nome.
+- Só rodar os agentes na tela com o ok do Guilherme: o pessoal dele assiste ao vivo.

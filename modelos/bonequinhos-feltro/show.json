@@ -1,0 +1,615 @@
+{
+ "id": "feltro-1796321279",
+ "passos": [
+  {
+   "agente": "Diretor",
+   "op": "nada",
+   "css": ".nome-projeto",
+   "fala": "bonequinhos de feltro · Conversa Hub",
+   "espera": 1300
+  },
+  {
+   "agente": "Montador",
+   "op": "zoomtl",
+   "valor": 1.7,
+   "css": ".barra-tl .zoom input",
+   "fala": "timeline no tamanho",
+   "espera": 400
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "videos",
+   "css": "[data-video=\"feltro-1.mp4\"] button",
+   "fala": "clipe 1: estressada no notebook",
+   "espera": 900,
+   "item": {
+    "id": "v1",
+    "inicio": 0,
+    "dur": 84,
+    "arquivo": "feltro-1.mp4",
+    "de": 0,
+    "volume": 0.25
+   }
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "videos",
+   "css": "[data-video=\"feltro-2.mp4\"] button",
+   "fala": "clipe 2: papelão de mensagens",
+   "espera": 900,
+   "item": {
+    "id": "v2",
+    "inicio": 84,
+    "dur": 102,
+    "arquivo": "feltro-2.mp4",
+    "de": 15,
+    "volume": 0.25
+   }
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "videos",
+   "css": "[data-video=\"feltro-3.mp4\"] button",
+   "fala": "clipe 3: painéis do Conversa Hub",
+   "espera": 900,
+   "item": {
+    "id": "v3",
+    "inicio": 186,
+    "dur": 116,
+    "arquivo": "feltro-3.mp4",
+    "de": 60,
+    "volume": 0.25
+   }
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "videos",
+   "css": "[data-video=\"feltro-4.mp4\"] button",
+   "fala": "clipe 4: robô de joinha",
+   "espera": 900,
+   "item": {
+    "id": "v4",
+    "inicio": 302,
+    "dur": 102,
+    "arquivo": "feltro-4.mp4",
+    "de": 45,
+    "volume": 0.25
+   }
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "videos",
+   "css": "[data-video=\"feltro-5.mp4\"] button",
+   "fala": "clipe 5: pódio #1",
+   "espera": 900,
+   "item": {
+    "id": "v5",
+    "inicio": 404,
+    "dur": 106,
+    "arquivo": "feltro-5.mp4",
+    "de": 0,
+    "volume": 0.25
+   }
+  },
+  {
+   "agente": "Montador",
+   "op": "add",
+   "trilha": "cenas",
+   "frame": 510,
+   "fala": "fecho com a marca",
+   "espera": 900,
+   "item": {
+    "id": "c-marca",
+    "inicio": 510,
+    "dur": 90,
+    "titulo": "conversa.",
+    "fundo": "fundo",
+    "tipo": "marca"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 6,
+   "fala": "“Teu WhatsApp não para de apitar?”",
+   "espera": 450,
+   "item": {
+    "id": "vz1",
+    "inicio": 6,
+    "arquivo": "voz/conversa-b-01.wav",
+    "volume": 1,
+    "texto": "Teu WhatsApp não para de apitar?",
+    "dur": 67
+   },
+   "aguardar": [
+    "Montador"
+   ]
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 6,
+   "fala": "Teu WhatsApp",
+   "espera": 300,
+   "aguardar": [
+    "Montador"
+   ],
+   "item": {
+    "id": "t00",
+    "inicio": 6,
+    "dur": 22,
+    "texto": "Teu WhatsApp",
+    "destaque": "whatsapp"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 28,
+   "fala": "não para de apitar?",
+   "espera": 300,
+   "item": {
+    "id": "t01",
+    "inicio": 28,
+    "dur": 55,
+    "texto": "não para de apitar?",
+    "destaque": "apitar"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 90,
+   "fala": "“Cliente pedindo horário... e ficando sem resposta.”",
+   "espera": 450,
+   "item": {
+    "id": "vz2",
+    "inicio": 90,
+    "arquivo": "voz/conversa-b-02.wav",
+    "volume": 1,
+    "texto": "Cliente pedindo horário... e ficando sem resposta.",
+    "dur": 95
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 90,
+   "fala": "Cliente pedindo horário…",
+   "espera": 300,
+   "item": {
+    "id": "t10",
+    "inicio": 90,
+    "dur": 41,
+    "texto": "Cliente pedindo horário…",
+    "destaque": "horário"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 131,
+   "fala": "e ficando sem resposta.",
+   "espera": 300,
+   "item": {
+    "id": "t11",
+    "inicio": 131,
+    "dur": 64,
+    "texto": "e ficando sem resposta.",
+    "destaque": "resposta"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 192,
+   "fala": "“Com o Conversa Hub, todo atendimento cai num lugar só.”",
+   "espera": 450,
+   "item": {
+    "id": "vz3",
+    "inicio": 192,
+    "arquivo": "voz/conversa-b-03.wav",
+    "volume": 1,
+    "texto": "Com o Conversa Hub, todo atendimento cai num lugar só.",
+    "dur": 108
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 192,
+   "fala": "Com o Conversa Hub,",
+   "espera": 300,
+   "item": {
+    "id": "t20",
+    "inicio": 192,
+    "dur": 43,
+    "texto": "Com o Conversa Hub,",
+    "destaque": "conversa"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 235,
+   "fala": "todo atendimento",
+   "espera": 300,
+   "item": {
+    "id": "t21",
+    "inicio": 235,
+    "dur": 22,
+    "texto": "todo atendimento",
+    "destaque": "atendimento"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 257,
+   "fala": "cai num lugar só.",
+   "espera": 300,
+   "item": {
+    "id": "t22",
+    "inicio": 257,
+    "dur": 53,
+    "texto": "cai num lugar só.",
+    "destaque": "só"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 308,
+   "fala": "“O chatbot responde na hora e já marca o horário.”",
+   "espera": 450,
+   "item": {
+    "id": "vz4",
+    "inicio": 308,
+    "arquivo": "voz/conversa-b-04.wav",
+    "volume": 1,
+    "texto": "O chatbot responde na hora e já marca o horário.",
+    "dur": 95
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 308,
+   "fala": "O chatbot responde na hora",
+   "espera": 300,
+   "item": {
+    "id": "t30",
+    "inicio": 308,
+    "dur": 48,
+    "texto": "O chatbot responde na hora",
+    "destaque": "chatbot"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 356,
+   "fala": "e já marca o horário.",
+   "espera": 300,
+   "item": {
+    "id": "t31",
+    "inicio": 356,
+    "dur": 57,
+    "texto": "e já marca o horário.",
+    "destaque": "marca"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 410,
+   "fala": "“Agenda cheia, e você na frente da concorrência.”",
+   "espera": 450,
+   "item": {
+    "id": "vz5",
+    "inicio": 410,
+    "arquivo": "voz/conversa-b-05.wav",
+    "volume": 1,
+    "texto": "Agenda cheia, e você na frente da concorrência.",
+    "dur": 100
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 410,
+   "fala": "Agenda cheia,",
+   "espera": 300,
+   "item": {
+    "id": "t40",
+    "inicio": 410,
+    "dur": 25,
+    "texto": "Agenda cheia,",
+    "destaque": "cheia"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 435,
+   "fala": "e você na frente",
+   "espera": 300,
+   "item": {
+    "id": "t41",
+    "inicio": 435,
+    "dur": 50,
+    "texto": "e você na frente",
+    "destaque": "frente"
+   }
+  },
+  {
+   "agente": "Legendas",
+   "op": "add",
+   "trilha": "textos",
+   "frame": 485,
+   "fala": "da concorrência.",
+   "espera": 300,
+   "item": {
+    "id": "t42",
+    "inicio": 485,
+    "dur": 35,
+    "texto": "da concorrência.",
+    "destaque": "concorrência"
+   }
+  },
+  {
+   "agente": "Narrador",
+   "op": "add",
+   "trilha": "voz",
+   "frame": 516,
+   "fala": "“Conversa Hub. Ninguém fica esperando.”",
+   "espera": 450,
+   "item": {
+    "id": "vz6",
+    "inicio": 516,
+    "arquivo": "voz/conversa-b-06.wav",
+    "volume": 1,
+    "texto": "Conversa Hub. Ninguém fica esperando.",
+    "dur": 82
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 78,
+   "fala": "chicote no corte · 2.8s",
+   "espera": 400,
+   "aguardar": [
+    "Montador"
+   ],
+   "item": {
+    "id": "m0",
+    "inicio": 78,
+    "dur": 12,
+    "tipo": "chicote"
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 180,
+   "fala": "chicote no corte · 6.2s",
+   "espera": 400,
+   "item": {
+    "id": "m1",
+    "inicio": 180,
+    "dur": 12,
+    "tipo": "chicote"
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 296,
+   "fala": "flash no corte · 10.1s",
+   "espera": 400,
+   "item": {
+    "id": "m2",
+    "inicio": 296,
+    "dur": 12,
+    "tipo": "flash"
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 398,
+   "fala": "chicote no corte · 13.5s",
+   "espera": 400,
+   "item": {
+    "id": "m3",
+    "inicio": 398,
+    "dur": 12,
+    "tipo": "chicote"
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 504,
+   "fala": "flash no corte · 17.0s",
+   "espera": 400,
+   "item": {
+    "id": "m4",
+    "inicio": 504,
+    "dur": 12,
+    "tipo": "flash"
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 342,
+   "fala": "zoom no joinha do robô",
+   "espera": 400,
+   "item": {
+    "id": "mz1",
+    "inicio": 342,
+    "dur": 50,
+    "tipo": "zoom",
+    "forca": 0.12
+   }
+  },
+  {
+   "agente": "Motion",
+   "op": "add",
+   "trilha": "motion",
+   "frame": 424,
+   "fala": "zoom no pódio",
+   "espera": 400,
+   "item": {
+    "id": "mz2",
+    "inicio": 424,
+    "dur": 80,
+    "tipo": "zoom",
+    "forca": 0.1
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 79,
+   "fala": "swoosh no corte",
+   "espera": 300,
+   "aguardar": [
+    "Montador"
+   ],
+   "item": {
+    "id": "s0",
+    "inicio": 79,
+    "arquivo": "swoosh.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 181,
+   "fala": "swoosh",
+   "espera": 300,
+   "item": {
+    "id": "s1",
+    "inicio": 181,
+    "arquivo": "swoosh.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 297,
+   "fala": "swoosh",
+   "espera": 300,
+   "item": {
+    "id": "s2",
+    "inicio": 297,
+    "arquivo": "swoosh.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 342,
+   "fala": "clique no joinha",
+   "espera": 300,
+   "item": {
+    "id": "s3",
+    "inicio": 342,
+    "arquivo": "clique.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 392,
+   "fala": "subida antes do pódio",
+   "espera": 300,
+   "item": {
+    "id": "s4",
+    "inicio": 392,
+    "arquivo": "subida.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 505,
+   "fala": "swoosh",
+   "espera": 300,
+   "item": {
+    "id": "s5",
+    "inicio": 505,
+    "arquivo": "swoosh.wav",
+    "volume": 0.5
+   }
+  },
+  {
+   "agente": "Som",
+   "op": "add",
+   "trilha": "sons",
+   "frame": 522,
+   "fala": "sino no logo",
+   "espera": 300,
+   "item": {
+    "id": "s6",
+    "inicio": 522,
+    "arquivo": "sino.wav",
+    "volume": 0.55
+   }
+  },
+  {
+   "agente": "Diretor",
+   "op": "play",
+   "aguardar": [
+    "Montador",
+    "Narrador",
+    "Legendas",
+    "Motion",
+    "Som"
+   ],
+   "fala": "pronto ▶",
+   "espera": 500
+  }
+ ]
+}
