@@ -19,7 +19,7 @@ def sonda(caminho):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
                         "-of", "json", str(caminho)], capture_output=True, text=True)
     d = json.loads(r.stdout)
-    return d["streams"][0]["width"], d["streams"][0]["height"], float(d["format"]["duration"])
+    return d["streams"][0]["width"], d["streams"][0]["height"], float(d.get("format", {}).get("duration", 0) or 0)
 
 # o ffmpeg já aplica a rotação do celular; descobre o formato final convertendo um quadro
 tmp = RAIZ / "pedidos" / "_quadro.png"
@@ -54,6 +54,13 @@ try:
     palavras = [{"t": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in s.words]
 except ImportError:
     print("sem faster-whisper: pulei a transcrição (pip install faster-whisper)")
+
+# lugar com barulho de fundo não "silencia": usa os buracos entre as palavras
+if palavras:
+    buracos = [{"de": round(a["e"] + 0.1, 2), "ate": round(b["s"] - 0.1, 2)} for a, b in zip(palavras, palavras[1:]) if b["s"] - a["e"] > 0.8]
+    if palavras[-1]["e"] < dur - 0.8:
+        buracos.append({"de": round(palavras[-1]["e"] + 0.2, 2), "ate": round(dur, 2)})
+    silencios = sorted(silencios + [b for b in buracos if not any(x["de"] <= b["de"] <= x["ate"] for x in silencios)], key=lambda x: x["de"])
 
 trans = RAIZ / "pedidos/transcricoes" / f"{nome}.json"
 trans.parent.mkdir(parents=True, exist_ok=True)
