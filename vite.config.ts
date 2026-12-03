@@ -54,7 +54,7 @@ const api = (): Plugin => ({
           const novo = JSON.parse(corpo);
           fs.mkdirSync(BACKUPS, { recursive: true });
           fs.copyFileSync(PROJETO, path.join(BACKUPS, `projeto-${Date.now()}.json`));
-          const velhos = fs.readdirSync(BACKUPS).sort();
+          const velhos = fs.readdirSync(BACKUPS).filter((f) => /^projeto-\d+\.json$/.test(f)).sort(); // backup com nome nunca é apagado
           velhos.slice(0, Math.max(0, velhos.length - 30)).forEach((f) => fs.unlinkSync(path.join(BACKUPS, f)));
           fs.writeFileSync(PROJETO, JSON.stringify(novo, null, 2) + "\n");
           return json(res, { ok: true });

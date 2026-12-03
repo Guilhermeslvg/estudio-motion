@@ -1,0 +1,521 @@
+{
+  "nome": "conversa-hub · feltro + telas reais",
+  "fps": 30,
+  "largura": 1920,
+  "altura": 1080,
+  "duracao": 1090,
+  "cores": {
+    "fundo": "#08150f",
+    "texto": "#ffffff",
+    "destaque": "#22c98a"
+  },
+  "videos": [
+    {
+      "id": "v0",
+      "inicio": 0,
+      "dur": 54,
+      "arquivo": "feltro-1.mp4",
+      "de": 0,
+      "volume": 0.22
+    },
+    {
+      "id": "v1",
+      "inicio": 54,
+      "dur": 84,
+      "arquivo": "feltro-2.mp4",
+      "de": 15,
+      "volume": 0.22
+    },
+    {
+      "id": "v2",
+      "inicio": 138,
+      "dur": 90,
+      "arquivo": "feltro-6.mp4",
+      "de": 0,
+      "volume": 0.22
+    },
+    {
+      "id": "v5",
+      "inicio": 590,
+      "dur": 50,
+      "arquivo": "feltro-4.mp4",
+      "de": 60,
+      "volume": 0.22
+    },
+    {
+      "id": "v8",
+      "inicio": 935,
+      "dur": 83,
+      "arquivo": "feltro-5.mp4",
+      "de": 0,
+      "volume": 0.22
+    }
+  ],
+  "motion": [
+    {
+      "id": "m1",
+      "inicio": 48,
+      "dur": 12,
+      "tipo": "chicote"
+    },
+    {
+      "id": "m2",
+      "inicio": 132,
+      "dur": 12,
+      "tipo": "chicote"
+    },
+    {
+      "id": "m3",
+      "inicio": 222,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m4",
+      "inicio": 399,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m5",
+      "inicio": 584,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m6",
+      "inicio": 634,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m7",
+      "inicio": 789,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m8",
+      "inicio": 929,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "m9",
+      "inicio": 1012,
+      "dur": 12,
+      "tipo": "flash"
+    },
+    {
+      "id": "mz",
+      "inicio": 598,
+      "dur": 40,
+      "tipo": "zoom",
+      "forca": 0.14
+    }
+  ],
+  "voz": [
+    {
+      "id": "vz0",
+      "inicio": 4,
+      "arquivo": "voz/kelly-01.wav",
+      "volume": 1,
+      "texto": "Teu WhatsApp não para de apitar?",
+      "dur": 47
+    },
+    {
+      "id": "vz1",
+      "inicio": 58,
+      "arquivo": "voz/kelly-02.wav",
+      "volume": 1,
+      "texto": "Cliente pedindo horário... e ficando sem resposta.",
+      "dur": 79
+    },
+    {
+      "id": "vz2",
+      "inicio": 142,
+      "arquivo": "voz/kelly-03.wav",
+      "volume": 1,
+      "texto": "Com o Conversa Hub, todo atendimento cai num lugar só.",
+      "dur": 85
+    },
+    {
+      "id": "vz3",
+      "inicio": 232,
+      "arquivo": "voz/kelly-t1.wav",
+      "volume": 1,
+      "texto": "Num painel só, você vê tudo: conversas abertas, quem tá esperando e o que já foi resolvido.",
+      "dur": 169
+    },
+    {
+      "id": "vz4",
+      "inicio": 409,
+      "arquivo": "voz/kelly-t2.wav",
+      "volume": 1,
+      "texto": "O cliente chama, o chatbot responde na hora, oferece os horários e já confirma o agendamento.",
+      "dur": 175
+    },
+    {
+      "id": "vz6",
+      "inicio": 644,
+      "arquivo": "voz/kelly-t3.wav",
+      "volume": 1,
+      "texto": "Bots de atendimento, campanha, pós-venda e reengajamento, trabalhando sozinhos.",
+      "dur": 146
+    },
+    {
+      "id": "vz7",
+      "inicio": 799,
+      "arquivo": "voz/kelly-t4.wav",
+      "volume": 1,
+      "texto": "E os relatórios mostram o tempo de resposta e o desempenho de cada atendente.",
+      "dur": 129
+    },
+    {
+      "id": "vz8",
+      "inicio": 939,
+      "arquivo": "voz/kelly-05.wav",
+      "volume": 1,
+      "texto": "Agenda cheia, e você na frente da concorrência.",
+      "dur": 77
+    },
+    {
+      "id": "vz9",
+      "inicio": 1022,
+      "arquivo": "voz/kelly-06.wav",
+      "volume": 1,
+      "texto": "Conversa Hub. Ninguém fica esperando.",
+      "dur": 52
+    }
+  ],
+  "cenas": [
+    {
+      "id": "c3",
+      "inicio": 228,
+      "dur": 177,
+      "titulo": "tela: visão geral",
+      "fundo": "fundo",
+      "tipo": "tela",
+      "arquivo": "visao-geral.jpg",
+      "rotulo": "Tudo num painel só",
+      "foco": [
+        897,
+        92,
+        543,
+        306
+      ]
+    },
+    {
+      "id": "c4",
+      "inicio": 405,
+      "dur": 185,
+      "titulo": "tela: conversa",
+      "fundo": "fundo",
+      "tipo": "tela",
+      "arquivo": "conversa.jpg",
+      "rotulo": "Chatbot agenda sozinho ✓",
+      "foco": [
+        408,
+        170,
+        980,
+        330
+      ]
+    },
+    {
+      "id": "c6",
+      "inicio": 640,
+      "dur": 155,
+      "titulo": "tela: chatbots",
+      "fundo": "fundo",
+      "tipo": "tela",
+      "arquivo": "chatbot.jpg",
+      "rotulo": "4 tipos de bot no automático",
+      "foco": [
+        295,
+        224,
+        1120,
+        440
+      ]
+    },
+    {
+      "id": "c7",
+      "inicio": 795,
+      "dur": 140,
+      "titulo": "tela: relatórios",
+      "fundo": "fundo",
+      "tipo": "tela",
+      "arquivo": "relatorios.jpg",
+      "rotulo": "Resposta em 6 min ⚡",
+      "foco": [
+        270,
+        484,
+        280,
+        205
+      ]
+    },
+    {
+      "id": "c9",
+      "inicio": 1018,
+      "dur": 72,
+      "titulo": "conversa.",
+      "fundo": "fundo",
+      "tipo": "marca"
+    }
+  ],
+  "textos": [
+    {
+      "id": "t00",
+      "inicio": 4,
+      "dur": 31,
+      "texto": "Teu WhatsApp não para",
+      "destaque": "WhatsApp"
+    },
+    {
+      "id": "t01",
+      "inicio": 35,
+      "dur": 24,
+      "texto": "de apitar?",
+      "destaque": "apitar"
+    },
+    {
+      "id": "t10",
+      "inicio": 58,
+      "dur": 45,
+      "texto": "Cliente pedindo horário… e",
+      "destaque": "Cliente"
+    },
+    {
+      "id": "t11",
+      "inicio": 103,
+      "dur": 42,
+      "texto": "ficando sem resposta.",
+      "destaque": "resposta"
+    },
+    {
+      "id": "t20",
+      "inicio": 142,
+      "dur": 34,
+      "texto": "Com o Conversa Hub,",
+      "destaque": "Conversa"
+    },
+    {
+      "id": "t21",
+      "inicio": 176,
+      "dur": 34,
+      "texto": "todo atendimento cai num",
+      "destaque": "atendimento"
+    },
+    {
+      "id": "t22",
+      "inicio": 210,
+      "dur": 25,
+      "texto": "lugar só.",
+      "destaque": "lugar"
+    },
+    {
+      "id": "t30",
+      "inicio": 232,
+      "dur": 40,
+      "texto": "Num painel só, você",
+      "destaque": "painel"
+    },
+    {
+      "id": "t31",
+      "inicio": 272,
+      "dur": 40,
+      "texto": "vê tudo: conversas abertas,",
+      "destaque": "conversas"
+    },
+    {
+      "id": "t32",
+      "inicio": 312,
+      "dur": 49,
+      "texto": "o que já foi resolvido.",
+      "destaque": "resolvido"
+    },
+    {
+      "id": "t33",
+      "inicio": 361,
+      "dur": 58,
+      "texto": "o que já foi resolvido.",
+      "destaque": "resolvido"
+    },
+    {
+      "id": "t40",
+      "inicio": 409,
+      "dur": 44,
+      "texto": "O cliente chama, o",
+      "destaque": "cliente"
+    },
+    {
+      "id": "t41",
+      "inicio": 453,
+      "dur": 44,
+      "texto": "chatbot responde na hora,",
+      "destaque": "responde"
+    },
+    {
+      "id": "t42",
+      "inicio": 497,
+      "dur": 43,
+      "texto": "oferece os horários e",
+      "destaque": "horários"
+    },
+    {
+      "id": "t43",
+      "inicio": 540,
+      "dur": 52,
+      "texto": "já confirma o agendamento.",
+      "destaque": "agendamento"
+    },
+    {
+      "id": "t60",
+      "inicio": 644,
+      "dur": 81,
+      "texto": "pós-venda e reengajamento, trabalhando sozinhos.",
+      "destaque": "reengajamento"
+    },
+    {
+      "id": "t61",
+      "inicio": 725,
+      "dur": 89,
+      "texto": "pós-venda e reengajamento, trabalhando sozinhos.",
+      "destaque": "reengajamento"
+    },
+    {
+      "id": "t70",
+      "inicio": 799,
+      "dur": 37,
+      "texto": "E os relatórios mostram",
+      "destaque": "relatórios"
+    },
+    {
+      "id": "t71",
+      "inicio": 836,
+      "dur": 37,
+      "texto": "o tempo de resposta",
+      "destaque": "resposta"
+    },
+    {
+      "id": "t72",
+      "inicio": 873,
+      "dur": 37,
+      "texto": "e o desempenho de",
+      "destaque": "desempenho"
+    },
+    {
+      "id": "t73",
+      "inicio": 910,
+      "dur": 26,
+      "texto": "cada atendente.",
+      "destaque": "atendente"
+    },
+    {
+      "id": "t80",
+      "inicio": 939,
+      "dur": 38,
+      "texto": "Agenda cheia, e você",
+      "destaque": "Agenda"
+    },
+    {
+      "id": "t81",
+      "inicio": 977,
+      "dur": 47,
+      "texto": "na frente da concorrência.",
+      "destaque": "concorrência"
+    }
+  ],
+  "personagens": [],
+  "sons": [
+    {
+      "id": "sw1",
+      "inicio": 49,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "sw2",
+      "inicio": 133,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "sw3",
+      "inicio": 223,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "ck3",
+      "inicio": 308,
+      "arquivo": "clique.wav",
+      "volume": 0.5
+    },
+    {
+      "id": "sw4",
+      "inicio": 400,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "ck4",
+      "inicio": 488,
+      "arquivo": "clique.wav",
+      "volume": 0.5
+    },
+    {
+      "id": "sw5",
+      "inicio": 585,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "sw6",
+      "inicio": 635,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "ck6",
+      "inicio": 710,
+      "arquivo": "clique.wav",
+      "volume": 0.5
+    },
+    {
+      "id": "sw7",
+      "inicio": 790,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "ck7",
+      "inicio": 858,
+      "arquivo": "clique.wav",
+      "volume": 0.5
+    },
+    {
+      "id": "sw8",
+      "inicio": 930,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "sw9",
+      "inicio": 1013,
+      "arquivo": "swoosh.wav",
+      "volume": 0.45
+    },
+    {
+      "id": "sub",
+      "inicio": 921,
+      "arquivo": "subida.wav",
+      "volume": 0.5
+    },
+    {
+      "id": "sino",
+      "inicio": 1030,
+      "arquivo": "sino.wav",
+      "volume": 0.55
+    }
+  ]
+}

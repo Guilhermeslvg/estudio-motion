@@ -1,4 +1,4 @@
-export type Cena = { id: string; inicio: number; dur: number; titulo: string; fundo: string };
+export type Cena = { id: string; inicio: number; dur: number; titulo: string; fundo: string; tipo?: string; arquivo?: string; foco?: number[]; rotulo?: string };
 export type Texto = { id: string; inicio: number; dur: number; texto: string; destaque: string };
 export type Personagem = { id: string; inicio: number; dur: number; arquivo: string };
 export type Som = { id: string; inicio: number; arquivo: string; volume: number; dur?: number };

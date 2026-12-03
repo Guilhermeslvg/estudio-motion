@@ -18,3 +18,9 @@ public/sfx/whoosh-cinematic.mp3
 # transcrições, narrações e pedidos são de cada vídeo
 pedidos/
 public/voz/
+# telas reais de clientes, vozes pagas, clipes gerados e backups ficam só no Mac
+public/telas/
+modelos/_vozes/
+modelos/_backups/
+modelos/**/clipes/
+modelos/**/telas/

@@ -1,0 +1,314 @@
+{
+ "nome": "conversa-hub · ideia A",
+ "fps": 30,
+ "largura": 1920,
+ "altura": 1080,
+ "duracao": 705,
+ "cores": {
+  "fundo": "#08150f",
+  "texto": "#ffffff",
+  "destaque": "#22c98a"
+ },
+ "videos": [],
+ "motion": [
+  {
+   "id": "m0",
+   "inicio": 74,
+   "dur": 12,
+   "tipo": "flash"
+  },
+  {
+   "id": "m1",
+   "inicio": 159,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m2",
+   "inicio": 249,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m3",
+   "inicio": 349,
+   "dur": 12,
+   "tipo": "flash"
+  },
+  {
+   "id": "m4",
+   "inicio": 424,
+   "dur": 12,
+   "tipo": "chicote"
+  },
+  {
+   "id": "m5",
+   "inicio": 609,
+   "dur": 12,
+   "tipo": "flash"
+  }
+ ],
+ "voz": [
+  {
+   "id": "vz1",
+   "inicio": 6,
+   "arquivo": "voz/conversa-a-01.wav",
+   "volume": 1,
+   "texto": "Teu zap tá te custando cliente?",
+   "dur": 64
+  },
+  {
+   "id": "vz2",
+   "inicio": 86,
+   "arquivo": "voz/conversa-a-02.wav",
+   "volume": 1,
+   "texto": "Mensagem sem resposta há duas horas.",
+   "dur": 77
+  },
+  {
+   "id": "vz3",
+   "inicio": 171,
+   "arquivo": "voz/conversa-a-03.wav",
+   "volume": 1,
+   "texto": "Cliente que desistiu e foi pro concorrente.",
+   "dur": 82
+  },
+  {
+   "id": "vz4",
+   "inicio": 261,
+   "arquivo": "voz/conversa-a-04.wav",
+   "volume": 1,
+   "texto": "Fila sem dono. Ninguém sabe quem responde.",
+   "dur": 92
+  },
+  {
+   "id": "vz5",
+   "inicio": 361,
+   "arquivo": "voz/conversa-a-05.wav",
+   "volume": 1,
+   "texto": "Com o Conversa Hub, isso muda.",
+   "dur": 65
+  },
+  {
+   "id": "vz6",
+   "inicio": 436,
+   "arquivo": "voz/conversa-a-06.wav",
+   "volume": 1,
+   "texto": "Chatbot, fila, agendamento, CRM e campanhas. Tudo num lugar só.",
+   "dur": 169
+  },
+  {
+   "id": "vz7",
+   "inicio": 621,
+   "arquivo": "voz/conversa-a-07.wav",
+   "volume": 1,
+   "texto": "Conversa Hub. Ninguém fica esperando.",
+   "dur": 82
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c-abertura",
+   "inicio": 0,
+   "dur": 80,
+   "titulo": "abertura",
+   "fundo": "fundo",
+   "tipo": "abertura"
+  },
+  {
+   "id": "c-dor1",
+   "inicio": 80,
+   "dur": 85,
+   "titulo": "sem resposta",
+   "fundo": "fundo",
+   "tipo": "dor1"
+  },
+  {
+   "id": "c-dor2",
+   "inicio": 165,
+   "dur": 90,
+   "titulo": "cliente desistiu",
+   "fundo": "fundo",
+   "tipo": "dor2"
+  },
+  {
+   "id": "c-dor3",
+   "inicio": 255,
+   "dur": 100,
+   "titulo": "fila sem dono",
+   "fundo": "fundo",
+   "tipo": "dor3"
+  },
+  {
+   "id": "c-virada",
+   "inicio": 355,
+   "dur": 75,
+   "titulo": "isso muda",
+   "fundo": "fundo",
+   "tipo": "virada"
+  },
+  {
+   "id": "c-solucoes",
+   "inicio": 430,
+   "dur": 185,
+   "titulo": "tudo num lugar só",
+   "fundo": "fundo",
+   "tipo": "solucoes"
+  },
+  {
+   "id": "c-marca",
+   "inicio": 615,
+   "dur": 90,
+   "titulo": "conversa.",
+   "fundo": "fundo",
+   "tipo": "marca"
+  }
+ ],
+ "textos": [
+  {
+   "id": "t10",
+   "inicio": 86,
+   "dur": 38,
+   "texto": "Mensagem sem resposta",
+   "destaque": "resposta"
+  },
+  {
+   "id": "t11",
+   "inicio": 124,
+   "dur": 49,
+   "texto": "há duas horas.",
+   "destaque": "horas"
+  },
+  {
+   "id": "t20",
+   "inicio": 171,
+   "dur": 35,
+   "texto": "Cliente que desistiu",
+   "destaque": "desistiu"
+  },
+  {
+   "id": "t21",
+   "inicio": 206,
+   "dur": 57,
+   "texto": "e foi pro concorrente.",
+   "destaque": "concorrente"
+  },
+  {
+   "id": "t30",
+   "inicio": 261,
+   "dur": 39,
+   "texto": "Fila sem dono.",
+   "destaque": "dono"
+  },
+  {
+   "id": "t31",
+   "inicio": 300,
+   "dur": 63,
+   "texto": "Ninguém sabe quem responde.",
+   "destaque": "ninguém"
+  },
+  {
+   "id": "t40",
+   "inicio": 361,
+   "dur": 75,
+   "texto": "Com o Conversa Hub,",
+   "destaque": "conversa"
+  },
+  {
+   "id": "t50",
+   "inicio": 436,
+   "dur": 32,
+   "texto": "Chatbot, fila,",
+   "destaque": "chatbot"
+  },
+  {
+   "id": "t51",
+   "inicio": 468,
+   "dur": 16,
+   "texto": "agendamento,",
+   "destaque": "agendamento"
+  },
+  {
+   "id": "t52",
+   "inicio": 484,
+   "dur": 58,
+   "texto": "CRM e campanhas.",
+   "destaque": "campanhas"
+  }
+ ],
+ "personagens": [],
+ "sons": [
+  {
+   "id": "s0",
+   "inicio": 2,
+   "arquivo": "whoosh-cinematic.mp3",
+   "volume": 0.5
+  },
+  {
+   "id": "s1",
+   "inicio": 160,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s2",
+   "inicio": 250,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s3",
+   "inicio": 425,
+   "arquivo": "swoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s4",
+   "inicio": 345,
+   "arquivo": "subida.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s5",
+   "inicio": 358,
+   "arquivo": "clique.wav",
+   "volume": 0.5
+  },
+  {
+   "id": "s6",
+   "inicio": 434,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s7",
+   "inicio": 454,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s8",
+   "inicio": 474,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s9",
+   "inicio": 494,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s10",
+   "inicio": 514,
+   "arquivo": "clique.wav",
+   "volume": 0.35
+  },
+  {
+   "id": "s11",
+   "inicio": 628,
+   "arquivo": "sino.wav",
+   "volume": 0.55
+  }
+ ]
+}
