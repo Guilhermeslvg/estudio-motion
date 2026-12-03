@@ -1,0 +1,120 @@
+{
+  "nome": "primeiro-video",
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "duracao": 270,
+  "cores": {
+    "fundo": "#0E0F12",
+    "destaque": "#C6F432",
+    "texto": "#FFFFFF",
+    "roxo": "#8B6CFF",
+    "rosa": "#FF6B9A"
+  },
+  "cenas": [
+    {
+      "id": "c1",
+      "inicio": 0,
+      "dur": 90,
+      "titulo": "o app que não existe",
+      "fundo": "fundo"
+    },
+    {
+      "id": "c2",
+      "inicio": 90,
+      "dur": 90,
+      "titulo": "quem te deve e some",
+      "fundo": "roxo"
+    },
+    {
+      "id": "c3",
+      "inicio": 180,
+      "dur": 90,
+      "titulo": "Cobrô",
+      "fundo": "fundo"
+    }
+  ],
+  "textos": [
+    {
+      "id": "t1",
+      "inicio": 10,
+      "dur": 70,
+      "texto": "todo mundo tem aquele amigo",
+      "destaque": "amigo"
+    },
+    {
+      "id": "t2",
+      "inicio": 100,
+      "dur": 70,
+      "texto": "que pede pix e esquece",
+      "destaque": "pix"
+    },
+    {
+      "id": "t3",
+      "inicio": 190,
+      "dur": 75,
+      "texto": "o Cobrô lembra por você",
+      "destaque": "Cobrô"
+    }
+  ],
+  "personagens": [
+    {
+      "id": "p1",
+      "inicio": 20,
+      "dur": 60,
+      "arquivo": "celular.svg"
+    },
+    {
+      "id": "p2",
+      "inicio": 110,
+      "dur": 60,
+      "arquivo": "moeda.svg"
+    },
+    {
+      "id": "p3",
+      "inicio": 200,
+      "dur": 65,
+      "arquivo": "pilula.svg"
+    },
+    {
+      "id": "pmx7m37qx",
+      "inicio": 45,
+      "dur": 60,
+      "arquivo": "celular.svg"
+    },
+    {
+      "id": "pmx7m385p",
+      "inicio": 45,
+      "dur": 60,
+      "arquivo": "pilula.svg"
+    },
+    {
+      "id": "pmx7m38ry",
+      "inicio": 45,
+      "dur": 60,
+      "arquivo": "balao.svg"
+    }
+  ],
+  "sons": [
+    {
+      "id": "s1",
+      "inicio": 0,
+      "arquivo": "swoosh.wav",
+      "volume": 0.8
+    },
+    {
+      "id": "s2",
+      "inicio": 90,
+      "arquivo": "clique.wav",
+      "volume": 1
+    },
+    {
+      "id": "s3",
+      "inicio": 180,
+      "arquivo": "sino.wav",
+      "volume": 0.9
+    }
+  ],
+  "videos": [],
+  "motion": []
+}

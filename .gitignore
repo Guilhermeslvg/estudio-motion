@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+# vídeos brutos e renders ficam só no Mac (pesados e pessoais)
+public/brutos/*
+!public/brutos/.gitkeep
+saida/*
+!saida/.gitkeep
+pedidos/backups/
+pedidos/show.json
+# o projeto de cada um fica só no computador; o repositório leva o exemplo
+src/projeto.json
+pedidos/pedidos.json
+# sons de terceiros (sem licença pra distribuir)
+public/sfx/click-soft.mp3
+public/sfx/piano-reverso.wav
+public/sfx/toque.wav
+public/sfx/whoosh-cinematic.mp3

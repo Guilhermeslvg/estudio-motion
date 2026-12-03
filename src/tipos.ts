@@ -1,0 +1,20 @@
+export type Cena = { id: string; inicio: number; dur: number; titulo: string; fundo: string };
+export type Texto = { id: string; inicio: number; dur: number; texto: string; destaque: string };
+export type Personagem = { id: string; inicio: number; dur: number; arquivo: string };
+export type Som = { id: string; inicio: number; arquivo: string; volume: number; dur?: number };
+export type Clipe = { id: string; inicio: number; dur: number; arquivo: string; de: number; volume?: number };
+export type Motion = { id: string; inicio: number; dur: number; tipo: "zoom" | "titulo" | "flash"; texto?: string; forca?: number };
+export type Projeto = {
+  nome: string;
+  fps: number;
+  largura: number;
+  altura: number;
+  duracao: number;
+  cores: Record<string, string>;
+  videos?: Clipe[];
+  motion?: Motion[];
+  cenas: Cena[];
+  textos: Texto[];
+  personagens: Personagem[];
+  sons: Som[];
+};

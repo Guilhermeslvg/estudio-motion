@@ -1,0 +1,26 @@
+{
+  "name": "estudio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "editor": "vite --port 5190",
+    "studio": "remotion studio src/index.ts --port 5191",
+    "render": "node -e \"require('fs').existsSync('src/projeto.json')||require('fs').copyFileSync('src/projeto.exemplo.json','src/projeto.json')\" && remotion render src/index.ts Video saida/video.mp4 --props=src/projeto.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/player": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "latest",
+    "typescript": "5.9.3",
+    "vite": "latest"
+  }
+}
